@@ -1,0 +1,2 @@
+requests
+fastpdf4llm
