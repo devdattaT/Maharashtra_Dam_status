@@ -12,7 +12,7 @@ Scripts to download the daily dam storage reports published by the Maharashtra W
 | `.github/workflows/daily.yml` | GitHub Actions workflow that runs `daily_update.py` every day and commits the result. |
 | `storage_reports/` | Downloaded PDFs, named `YYYYMMDD.pdf`. |
 | `converted/` | Converted Markdown files, named `YYYYMMDD.md`. |
-| `parse_reports.py` | Parses the PDFs into tidy CSV tables in `data/` (see below). |
+| `parse_reports.py` | Parses the reports into tidy CSV tables in `data/` (see below). |
 | `data/` | Parsed tables, dam locations and district boundaries. |
 | `site/` | Static map and charts, published to GitHub Pages by `.github/workflows/pages.yml`. |
 
@@ -54,14 +54,14 @@ Both scripts are incremental. They skip dates that were already downloaded or co
 
 ## Parsed data
 
-`parse_reports.py` turns each English report PDF into rows of two CSV tables:
+`parse_reports.py` turns each English report into rows of two CSV tables:
 
 | File | One row per | Columns |
 | --- | --- | --- |
 | `data/dams_daily.csv` | major dam per report date (138 dams) | date, region, district, dam, reading date/time, designed dead/live/gross storage, today's live/gross storage (Mcum), % live storage today and on the same date last year |
 | `data/regions_daily.csv` | category (major/medium/minor/all) and revenue region per report date | number of dams, the same storage columns |
 
-It uses `pdftotext -layout` (from poppler-utils: `apt install poppler-utils` or `brew install poppler`), whose column layout is more regular than the Markdown. Each report is checked against its own "Total for <region>" rows (dam count and live storage). A report that does not match is skipped with a warning, never half-written. Some days the Marathi report is published at the English URL; those days are skipped.
+It reads the Markdown in `converted/`, so run the conversion first. Each report is checked against its own "Total for <region>" rows (dam count and live storage), and the Markdown is also checked for percentages that agree with the storage figures and for unknown dam names. If the Markdown fails a check, the script falls back to the PDF, which needs `pdftotext` from Poppler (`apt install poppler-utils`, `brew install poppler` or `winget install oschwartz10612.Poppler`; the Xpdf `pdftotext` bundled with Git for Windows won't work). A report that can't be parsed from either is skipped with a warning, never half-written. Some days the Marathi report is published at the English URL; those days are skipped.
 
 The script is incremental: dates already in `data/dams_daily.csv` are not parsed again. Run `python parse_reports.py --all` to rebuild from scratch. The daily workflow runs it after downloading the report.
 

@@ -1,17 +1,19 @@
-"""Parse the daily WRD storage report PDFs into tidy CSV tables.
+"""Parse the daily WRD storage reports into tidy CSV tables.
 
-Reads storage_reports/YYYYMMDD.pdf and writes:
+Reads converted/YYYYMMDD.md, falling back to storage_reports/YYYYMMDD.pdf, and writes:
 
   data/dams_daily.csv     one row per major dam per report date
   data/regions_daily.csv  one row per (category, revenue region) per report date,
                           category being major / medium / minor / all
 
-Text is extracted with `pdftotext -layout` (poppler-utils), whose column layout
-is much more regular than the Markdown conversion. Every report is checked
-against its own totals: the dams parsed for each revenue region must match the
-"Total for <region>" row in count and in live storage. A report that fails the
-check (for example a day where the Marathi report was published at the English
-URL) is skipped with a warning, never written half-parsed.
+Every report is checked against its own totals: the dams parsed for each revenue
+region must match the "Total for <region>" row in count and in live storage.
+The Markdown conversion occasionally loses or moves values, so it must also have
+percentages that agree with its storage figures and dam names that are already
+known. If the Markdown fails any check, the PDF is read instead with
+`pdftotext -layout` (poppler-utils). A report that can't be parsed from either
+(for example a day where the Marathi report was published at the English URL) is
+skipped with a warning, never written half-parsed.
 
 Incremental: report dates already in data/dams_daily.csv are not re-parsed.
 Pass --all to rebuild everything.
@@ -25,6 +27,7 @@ import sys
 from datetime import datetime
 
 PDF_FOLDER = "storage_reports"
+MD_FOLDER = "converted"
 DATA_FOLDER = "data"
 DAMS_CSV = os.path.join(DATA_FOLDER, "dams_daily.csv")
 REGIONS_CSV = os.path.join(DATA_FOLDER, "regions_daily.csv")
@@ -68,6 +71,14 @@ NOISE = re.compile(
     r"SR\.NO|NAME OF DAM|PERCENTAGE|UPDATION|WATER STORAGE|DATE\s+TIME|LAST YEAR|LIVE STORAGE|"
     r"FOR\s+SAME|STORAGE \(Mcum\)|Major Projects|All Reservoir|Abbreviation|HLB|LTB|Grand Total|"
     r"^Projects$|^[\d.%\s:]+$"
+)
+# Markdown cleanup: a percentage that landed on the line above its row, a table
+# row possibly followed by other text, and bold column headers to drop.
+MD_STRAY_PCT = re.compile(rf"^{NUM}\s*%$")
+MD_ROW = re.compile(r"^(\d+ .*\d\s*%)(.*)$")
+MD_HEADER = re.compile(
+    r"^(SR\.NO|NO\.OF|NAME OF DAM|REVENUE REGION.*|Revenue Region|DESIGNED.*|TODAY'S.*|"
+    r"FOR SAME|DEAD LIVE.*|DATE TIME.*|[\d ]+|.*W\.R\.T.*)$"
 )
 
 
@@ -172,8 +183,42 @@ def parse_dams(lines, date):
     return rows
 
 
-def parse_report(path):
-    text = pdf_text(path)
+def markdown_text(path):
+    """Read a converted report and rearrange it to look like `pdftotext -layout` output.
+
+    Rows and headings go on their own lines, and wrapped text is indented.
+    """
+    with open(path, encoding="utf-8") as f:
+        md = f.read()
+    md = re.sub(r"(\d+ Chhatrapati)\s+Sambhajinagar\s+(?=\d)", r"\1 ", md)
+
+    out, stray_pct = [], None
+    for raw in md.splitlines():
+        for i, part in enumerate(raw.lstrip("# ").split("**")):
+            s = part.strip()
+            if not s:
+                continue
+            if i % 2:  # bold: a heading, a total or a column header
+                if not MD_HEADER.match(s):
+                    out.append(s)
+            elif MD_STRAY_PCT.match(s):
+                stray_pct = s
+            elif m := MD_ROW.match(s):
+                row, rest = m.group(1), m.group(2).strip()
+                if stray_pct and row.count("%") == 1:
+                    # The stray value is today's %; the one left in the row is last year's.
+                    head, last_year = row.rstrip("% ").rsplit(None, 1)
+                    row = f"{head} {stray_pct} {last_year} %"
+                stray_pct = None
+                out.append(row)
+                if rest:
+                    out.append("   " + rest)
+            else:
+                out.append("   " + s)
+    return "\n".join(out)
+
+
+def parse_text(text):
     m = re.search(r"Status as on Date\s*:\s*(\d{2}/\d{2}/\d{4})", text)
     if not m:
         raise ReportError("no 'Status as on Date' header (not the English report?)")
@@ -184,6 +229,60 @@ def parse_report(path):
     except StopIteration:
         raise ReportError("no 'All Reservoir' section")
     return parse_summary(lines[:split], date), parse_dams(lines[split:], date)
+
+
+def name_key(name):
+    return "".join(name.split()).lower()
+
+
+def parse_markdown(path, known_dams):
+    summary, dam_rows = parse_text(markdown_text(path))
+    for row in dam_rows:
+        if known_dams:
+            # The conversion spaces some names differently ("H L B" for "H LB").
+            name = known_dams.get(name_key(row["dam"]))
+            if name is None:
+                raise ReportError(f"unknown dam name {row['dam']!r}")
+            row["dam"] = name
+    for row in summary + dam_rows:
+        design = float(row["live_design_mcum"])
+        if design <= 0:
+            continue
+        pct = float(row["pct_live"])
+        actual = float(row["live_today_mcum"]) / design * 100
+        # The reports cap the percentage of an over-full dam at 100.
+        if min(abs(actual - pct), abs(min(max(actual, 0), 100) - pct)) > 0.05:
+            raise ReportError(f"{row.get('dam', row['region'])}: {pct}% does not match "
+                              f"{row['live_today_mcum']} of {row['live_design_mcum']} Mcum")
+    return summary, dam_rows
+
+
+def parse_report(stamp, known_dams):
+    """Parse one day's report from its Markdown, or from its PDF if that fails."""
+    errors = []
+    md_path = os.path.join(MD_FOLDER, f"{stamp}.md")
+    if os.path.exists(md_path):
+        try:
+            return parse_markdown(md_path, known_dams)
+        except ReportError as e:
+            errors.append(f"markdown: {e}")
+    else:
+        errors.append("markdown: file not found")
+
+    pdf_path = os.path.join(PDF_FOLDER, f"{stamp}.pdf")
+    if os.path.exists(pdf_path):
+        try:
+            result = parse_text(pdf_text(pdf_path))
+        except FileNotFoundError:
+            errors.append("pdf: pdftotext is not installed or not on PATH")
+        except (ReportError, subprocess.CalledProcessError) as e:
+            errors.append(f"pdf: {e}")
+        else:
+            print(f"{stamp}: read from the PDF ({errors[0]})", file=sys.stderr)
+            return result
+    else:
+        errors.append("pdf: file not found")
+    raise ReportError("; ".join(errors))
 
 
 def read_csv(path):
@@ -205,28 +304,33 @@ def write_csv(path, fields, rows, sort_key):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--all", action="store_true", help="re-parse every PDF instead of only new dates")
+    ap.add_argument("--all", action="store_true", help="re-parse every report instead of only new dates")
     args = ap.parse_args()
 
     os.makedirs(DATA_FOLDER, exist_ok=True)
-    dams = [] if args.all else read_csv(DAMS_CSV)
+    existing = read_csv(DAMS_CSV)
+    known_dams = {name_key(r["dam"]): r["dam"] for r in existing}
+    dams = [] if args.all else existing
     regions = [] if args.all else read_csv(REGIONS_CSV)
     done = {r["date"] for r in dams}
 
-    pdfs = sorted(f for f in os.listdir(PDF_FOLDER) if re.fullmatch(r"\d{8}\.pdf", f))
+    stamps = sorted({
+        f[:8]
+        for folder, ext in [(MD_FOLDER, "md"), (PDF_FOLDER, "pdf")] if os.path.isdir(folder)
+        for f in os.listdir(folder) if re.fullmatch(rf"\d{{8}}\.{ext}", f)
+    })
     added = skipped = 0
-    for name in pdfs:
-        stamp = name[:8]
+    for stamp in stamps:
         if f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}" in done:
             continue
         try:
-            summary, dam_rows = parse_report(os.path.join(PDF_FOLDER, name))
-        except (ReportError, subprocess.CalledProcessError) as e:
-            print(f"WARNING: skipping {name}: {e}", file=sys.stderr)
+            summary, dam_rows = parse_report(stamp, known_dams)
+        except ReportError as e:
+            print(f"WARNING: skipping {stamp}: {e}", file=sys.stderr)
             skipped += 1
             continue
         if dam_rows[0]["date"].replace("-", "") != stamp:
-            print(f"WARNING: {name} reports date {dam_rows[0]['date']}", file=sys.stderr)
+            print(f"WARNING: {stamp} reports date {dam_rows[0]['date']}", file=sys.stderr)
         regions.extend(summary)
         dams.extend(dam_rows)
         added += 1
