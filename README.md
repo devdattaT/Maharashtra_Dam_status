@@ -2,6 +2,8 @@
 
 Scripts to download the daily dam storage reports published by the Maharashtra Water Resources Department (WRD) and convert them to Markdown.
 
+**Live site:** https://devdattat.github.io/Maharashtra_Dam_status/
+
 ## Layout
 
 | Path | Purpose |
