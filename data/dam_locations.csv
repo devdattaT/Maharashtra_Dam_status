@@ -1,0 +1,139 @@
+dam,district,region,lat,lon,precision,source,source_id,matched_name,note
+Bawanthadi,Bhandara,Nagpur,,,,,,,not located yet
+Gosikhurd,Bhandara,Nagpur,20.87382,79.60818,dam,wikidata,Q13117001,Gose Khurd Dam,
+Asolamendha,Chandrapur,Nagpur,20.24204,79.82198,dam,wikidata,Q4807576,Asolamendha Dam,
+Dina,Gadchiroli,Nagpur,19.75423,80.12823,dam,wikidata,Q5277836,Dina Dam,
+Dhapewada,Gondiya,Nagpur,21.54822,80.05928,village,village,79018c0f-4469-4246-90d4-7a0b8f4c3952,Dhapewada,
+Itiadoh,Gondiya,Nagpur,20.80100,80.16700,dam,wikidata,Q6094688,Itiadoh Dam,
+Kalisarar,Gondiya,Nagpur,21.17663,80.45302,dam,wikidata,Q6353128,Kalisarar Dam,
+Pujaritola P.U.Weir,Gondiya,Nagpur,21.21220,80.42404,dam,wikidata,Q7259059,Pujaritola Dam,
+Sirpur,Gondiya,Nagpur,21.03157,80.45013,dam,wikidata,Q7530600,Sirpur Dam,
+Kamthi Khairy,Nagpur,Nagpur,21.46084,79.19026,dam,wikidata,Q13118835,Kamthikhairy Dam,
+Khindsi,Nagpur,Nagpur,21.39554,79.37580,reservoir,overture,6a291945-b43c-30ca-8d37-2986a47a1c26,Ramsagar Lake (Khindshi),
+Nand,Nagpur,Nagpur,,,,,,,not located yet
+Totladoh,Nagpur,Nagpur,21.65883,79.23199,dam,wikidata,Q7828341,Totladoh Dam,
+Wadgaon,Nagpur,Nagpur,,,,,,,not located yet
+Bor,Wardha,Nagpur,20.97298,78.69919,dam,wikidata,Q4944237,Bor Dam,
+Lower Wardha,Wardha,Nagpur,20.87833,78.25944,dam,wikidata,Q6693887,Lower Wardha Dam,
+Katepurna,Akola,Amravati,20.48018,77.15681,dam,wikidata,Q6375939,Katepurna Dam,
+Wan,Akola,Amravati,21.18600,76.77680,dam,wikidata,Q7966994,"Wan Dam, Akola",
+Upper Wardha,Amravati,Amravati,21.27292,78.05518,village,village,13ee1062-b3cc-418e-9021-5f0fb5178c62,Simbhora,dam is at Simbhora
+Khadakpurna,Buldhana,Amravati,20.08808,76.17682,village,village,d532e107-970c-4e72-a767-9cf485c2db76,Deulgaon Mahi,nearest village
+Nalganga,Buldhana,Amravati,20.72611,76.18028,dam,wikidata,Q15260861,Nalganga Dam,
+Pentakli,Buldhana,Amravati,20.27068,76.47492,dam,wikidata,Q7164999,Pentakali Dam,
+Arunavati,Yavatmal,Amravati,20.13132,77.74931,dam,wikidata,Q4802215,Arunawati Dam,
+Bembla,Yavatmal,Amravati,20.60543,78.07728,reservoir,overture,c1654412-4208-38a2-86bb-8108c61a553e,Bambela reservoir,
+Isapur,Yavatmal,Amravati,19.76425,77.37645,dam,wikidata,Q6078930,Isapur Dam,
+Pus,Yavatmal,Amravati,20.00570,77.45060,dam,wikidata,Q7898874,Upper Pus Dam,assumed Upper Pus
+Borgaon Anjanpur,Beed,Chhatrapati Sambhajinagar,18.58371,76.29427,village,village,6de5e718-66e2-45ec-a3ab-1c6a57e62b46,Anjanpur,
+Dhanegaon High Level Barrage,Beed,Chhatrapati Sambhajinagar,18.58693,76.16832,village,village,68c69b91-e811-4c25-ba33-2b79d0b84085,Dhanegaon,
+Dongargaon H L B,Beed,Chhatrapati Sambhajinagar,19.35832,76.28650,village,village,f7d627d6-8fca-4197-b089-b03baa30c06d,Dongargaon,
+Majalgaon,Beed,Chhatrapati Sambhajinagar,19.15046,76.18162,dam,wikidata,Q13119860,Majalgaon Dam,
+Manjara,Beed,Chhatrapati Sambhajinagar,18.57923,76.11720,reservoir,overture,07a93e20-aef4-3c99-84e9-58c599f26ead,Manjara Dam,Wikidata point looked misplaced
+Roshanpuri H L B,Beed,Chhatrapati Sambhajinagar,19.18998,76.26939,village,village,32ee04e8-d2b8-47cd-8eb9-7880f65afd32,Roshanpuri,
+Sirasmarg L L B,Beed,Chhatrapati Sambhajinagar,19.10934,75.65562,village,village,4df4a322-f018-457f-a635-580796127491,shiras Marg,
+Wangdari L T B,Beed,Chhatrapati Sambhajinagar,18.55229,76.40471,village,village,f26c2f13-2ea7-4757-a59e-e552d560036f,Wangdari,
+Apegaon H L B,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,19.92227,74.62214,village,village,aeb62d49-e824-43f5-8f85-7f65cea321a3,Apegaon,
+Paithan (Jayakwadi),Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,19.48575,75.37000,dam,wikidata,Q6167482,Jayakwadi Dam,
+Aurad K.T. Weir,Dharashiv,Chhatrapati Sambhajinagar,17.82122,76.57271,village,village,5894ab87-37af-49ac-b0a7-8f725a05347d,Aurad,
+Gunjarga L T B,Dharashiv,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Killari 2 L T B,Dharashiv,Chhatrapati Sambhajinagar,18.05631,76.56179,village,village,52918a24-d0f9-44bd-8b30-d4e3c1f75100,Killari-2,
+Limbala L T B,Dharashiv,Chhatrapati Sambhajinagar,18.05547,76.75850,village,village,ac99e65b-33f2-4bea-a772-0e26b526c576,Limbala,
+Lower Terna,Dharashiv,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Madansuri L T B,Dharashiv,Chhatrapati Sambhajinagar,18.03341,76.71198,village,village,4e4cf3de-e4dd-46fc-8575-25dd1f960010,Mandansuri,
+Rajegaon L T B,Dharashiv,Chhatrapati Sambhajinagar,18.00128,76.52456,village,village,7a512949-d99d-40c8-8842-2cbd982bedb0,Rajegaon,
+Sina kolegaon,Dharashiv,Chhatrapati Sambhajinagar,18.31878,75.39575,dam,wikidata,Q15277846,Sina Kolegaon Dam,
+Tagarkheda L T B,Dharashiv,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Siddeshwar,Hingoli,Chhatrapati Sambhajinagar,19.59054,76.95607,dam,wikidata,Q7508153,Siddheshwar Dam,
+Yeldari,Hingoli,Chhatrapati Sambhajinagar,19.71970,76.73190,dam,wikidata,Q8051454,Yeldari Dam,
+Bhusani,Latur,Chhatrapati Sambhajinagar,18.34495,76.65065,village,village,0e41da87-8925-4e25-8e87-97a3cce9f53d,Bhusni,
+Bindgihal L T B,Latur,Chhatrapati Sambhajinagar,18.29160,76.71197,village,village,08fe5013-edca-40fe-86df-5f8c4657fc03,Bindgihal,
+Karsa Pohregaon,Latur,Chhatrapati Sambhajinagar,18.54184,76.46873,village,village,2bbf0da7-8e66-4c78-9ecd-ac44f7c82ea4,Pohregaon,
+Khulgapur,Latur,Chhatrapati Sambhajinagar,18.45476,76.60951,village,village,22e275a3-2289-4b92-bca1-08bd79e7b989,Khulgapur,
+Nagzari L T B,Latur,Chhatrapati Sambhajinagar,18.46790,76.51270,village,village,03d64897-30d2-41fd-8569-8260b65646c3,Nagzari,
+Sai,Latur,Chhatrapati Sambhajinagar,18.47394,76.55052,village,village,2718e639-e6fa-4c21-b99b-c5019f2983d4,Sai,
+Shivni,Latur,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Takalgaon-Deola,Latur,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Wanjarkheda High level Barrage,Latur,Chhatrapati Sambhajinagar,18.53527,76.36103,village,village,7dba0402-be4a-418a-9004-197c79f69d9a,Wanjarkheda,
+Amdura,Nanded,Chhatrapati Sambhajinagar,19.12860,77.40996,village,village,c3e839bc-0438-41a4-954a-650076b69504,Amdura,
+Dhalegaon H L B,Nanded,Chhatrapati Sambhajinagar,19.31566,77.52338,village,village,a88b1cbf-91a4-4b64-ba2c-3fcded43b4f5,Halegaon,
+Digadi H L B,Nanded,Chhatrapati Sambhajinagar,19.76107,77.86468,village,village,971579e4-09f5-4a24-95b4-ebae715a0834,Dighadi,
+Digras H L B,Nanded,Chhatrapati Sambhajinagar,19.32693,77.59755,village,village,d6d467c2-45a3-4f33-a50b-411f51ac41a6,Digras,
+Hiradpuri H L B,Nanded,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Jogladevi H L B,Nanded,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Kinwat ( Mangrul ) H LB,Nanded,Chhatrapati Sambhajinagar,19.46596,77.96654,village,village,ede70300-bf9c-41e3-aecb-4f6589ce6315,Mangrul,Mangrul village nearest Kinwat; verify
+Lonisawangi H L B,Nanded,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Lower Manar,Nanded,Chhatrapati Sambhajinagar,18.83814,77.31662,approx,wikidata,Q6746942,Manar Dam,Wikidata 'Manar Dam'; verify
+Mangrul H L B,Nanded,Chhatrapati Sambhajinagar,18.91580,77.07690,village,village,,Mangrul,the other Mangrul village in Nanded; verify
+Mudgal H L B,Nanded,Chhatrapati Sambhajinagar,19.03351,77.92248,village,village,197fa6aa-9e82-4c6f-833b-85380eab23e8,Mudgal,
+Rajatakli H L B,Nanded,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Vishnupuri,Nanded,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Lower Dudhana,Parbhani,Chhatrapati Sambhajinagar,,,,,,,not located yet
+Bhandardara,Ahilyanagar,Nashik,19.54722,73.75750,dam,wikidata,Q33133402,Wilson Dam,Bhandardara = Wilson Dam
+Mula,Ahilyanagar,Nashik,19.32931,74.52955,dam,wikidata,Q6933701,Mula Dam,
+Nilwande-2,Ahilyanagar,Nashik,19.54611,73.90139,dam,wikidata,Q7037490,Nilwande Dam,
+Upper Tapi Hatnur,Jalgaon,Nashik,21.07280,75.94570,dam,wikidata,Q5681701,Hatnur Dam,
+Waghur,Jalgaon,Nashik,20.92660,75.70980,dam,wikidata,Q7959567,Waghur Dam,
+Arjunsagar,Nashik,Nashik,20.61531,73.94702,dam,wikidata,Q7259877,Punad Dam,Arjunsagar = Punad project
+Bham Dam,Nashik,Nashik,19.65917,73.64528,dam,wikidata,Q4900934,Bham Dam,
+Bhavali,Nashik,Nashik,19.63507,73.59063,dam,wikidata,Q4901497,Bhavali Dam,
+Chankapur,Nashik,Nashik,20.49886,73.88344,dam,wikidata,Q5072197,Chankapur Dam,
+Darna,Nashik,Nashik,,,,,,,not located yet
+Gangapur,Nashik,Nashik,20.02606,73.66715,dam,wikidata,Q5521057,Gangapur Dam,
+Girna,Nashik,Nashik,20.49170,74.68374,reservoir,overture,4466b4e0-f5a7-3b1a-8d28-650b49246424,Girna Reservoir,
+Kadwa,Nashik,Nashik,19.75552,73.79384,dam,wikidata,Q6345812,Kadwa Dam,
+Karanjwan,Nashik,Nashik,20.29098,73.76397,dam,wikidata,Q6368499,Karanjwan Dam,
+Mukane,Nashik,Nashik,19.81431,73.64312,dam,wikidata,Q6933400,Mukane Dam,
+Ozarkhed,Nashik,Nashik,20.28003,73.87589,dam,wikidata,Q7116524,Ozarkhed Dam,
+Palkhed,Nashik,Nashik,20.19112,73.88344,dam,wikidata,Q7127667,Palkhed Dam,
+Punegaon,Nashik,Nashik,20.35988,73.83469,dam,wikidata,Q7260128,Punegaon Dam,
+Tisgaon,Nashik,Nashik,20.25810,73.95280,dam,wikidata,Q7809555,Tisgaon Dam,
+Upper Vaitarna,Nashik,Nashik,19.81430,73.54290,dam,wikidata,Q7898979,Upper Vaitarana Dam,
+Waghad,Nashik,Nashik,20.22210,73.71660,dam,wikidata,Q7959552,Waghad Dam,
+Waki Dam,Nashik,Nashik,,,,,,,not located yet
+Dudhaganga,Kolhapur,Pune,16.35000,74.01667,dam,wikidata,Q85773365,Kalammawadi Dam,Dudhganga dam at Kalammawadi
+Radhanagari H E P,Kolhapur,Pune,16.39083,73.91111,approx,wikidata,Q34902179,Lakshmibai Tank,Radhanagari reservoir (Lakshmi Talav); verify
+Tillari (Dhamne),Kolhapur,Pune,15.78890,74.30131,dam,overture,d3db78b3-a90e-3373-8753-aff1736c19e8,Dhamne Main Dam,
+Tulshi,Kolhapur,Pune,,,,,,,not located yet
+Bhama Askhed,Pune,Pune,18.83376,73.72146,dam,wikidata,Q4900933,Bhama Asakhed Dam,
+Bhatghar,Pune,Pune,18.17716,73.83986,dam,wikidata,Q4901399,Bhatghar Dam,
+Chaskaman,Pune,Pune,18.96083,73.78556,dam,wikidata,Q48728906,Chaskaman Dam,
+Dimbhe,Pune,Pune,19.11467,73.72210,dam,wikidata,Q5277180,Dimbhe Dam,
+Ghod (Chinchani),Pune,Pune,18.67796,74.49237,dam,wikidata,Q5556805,Ghod Dam,
+Gunjawani,Pune,Pune,18.30143,73.61946,dam,wikidata,Q5618842,Gunjwani Dam,
+Khadakwasla,Pune,Pune,18.44167,73.76806,dam,wikidata,Q2049815,Khadakwasla Dam,
+Kundali Tata,Pune,Pune,,,,,,,not located yet
+Lonavala Tata,Pune,Pune,18.75486,73.40167,village,village,e76e0637-3d9a-44fa-bd63-7e28125751da,Lonavala,town centroid; verify
+Manikdoh,Pune,Pune,19.24628,73.77496,reservoir,overture,aba51518-5796-370c-9f10-d8535d088753,Manikdoh,
+Mulshi Tata,Pune,Pune,18.54407,73.46495,dam,wikidata,Q6934337,Mulshi Dam,
+Nira Deoghar,Pune,Pune,18.10017,73.72137,dam,wikidata,Q13118343,Niradevghar Dam,
+Panshet,Pune,Pune,18.37836,73.61304,dam,wikidata,Q3532394,Panshet Dam,
+Pawana,Pune,Pune,18.67757,73.49585,dam,overture,40abd42f-1a87-376d-9527-ed32592c3ef5,Pavana Dam,
+Pimpalgaon Joge,Pune,Pune,19.32475,73.83677,dam,wikidata,Q7194686,Pimpalgaon Joge Dam,
+Shirawta Tata,Pune,Pune,18.81464,73.45572,reservoir,overture,c43bb052-e3cf-3b0c-9f2d-48526d00c4f9,Shirota Lake,
+Temghar,Pune,Pune,18.45260,73.55580,dam,wikidata,Q3524345,Temghar Dam,
+Thokerwadi Tata,Pune,Pune,,,,,,,not located yet
+Wadaj,Pune,Pune,19.15230,73.84910,dam,wikidata,Q7958931,Wadaj Dam,
+Walwan Tata,Pune,Pune,18.77180,73.42720,dam,wikidata,Q7966865,Walwan Dam,
+Warasgaon,Pune,Pune,18.38689,73.61244,dam,wikidata,Q7915472,Varasgaon Dam,
+Yedgaon,Pune,Pune,19.17180,74.00360,dam,wikidata,Q8051074,Yedgaon Dam,
+Warna,Sangli,Pune,17.12191,73.88204,village,village,0f02e3c8-56da-4ba8-9bbf-033e67cf8add,Chandoli,Warna dam is at Chandoli
+Dhom,Satara,Pune,17.98150,73.79544,dam,wikidata,Q5269723,Dhom Dam,
+Dhom Balkawadi,Satara,Pune,17.96004,73.71835,village,village,088b573f-8410-4f54-8f47-951111d0358c,Balkawadi,
+Kanher,Satara,Pune,17.75885,73.87421,dam,wikidata,Q6362997,Kanher Dam,
+Koyna,Satara,Pune,17.40167,73.75222,dam,wikidata,Q1785742,Koyna Dam,
+Tarali,Satara,Pune,17.54814,73.88408,reservoir,overture,879746b6-b412-3759-9e4e-7753728af939,Tarali reservoir,
+Urmodi,Satara,Pune,17.67132,73.88091,reservoir,overture,67922d03-6b31-3177-b332-34265a5032d5,Urmodi Project,
+Veer,Satara,Pune,18.21667,74.11667,dam,wikidata,Q48728867,Veer Dam,
+Bhima (Ujjani),Solapur,Pune,18.07390,75.12000,dam,wikidata,Q7878222,Ujjani Dam,
+Dhamni,Palghar,Kokan,19.92512,73.06080,dam,wikidata,Q5268866,Dhamni Dam,
+Kawdas P. U. Weir,Palghar,Kokan,19.92556,72.99556,dam,wikidata,Q6379480,Kawadas Dam,
+Middle Vaitarna,Palghar,Kokan,19.70490,73.43409,dam,wikidata,Q6841641,Middle Vaitarna Dam,
+Dolwahal weir,Raigad,Kokan,18.42604,73.22041,dam,wikidata,Q5289698,Dolwahal Dam,
+Tillari,Sindhudurg,Kokan,15.75990,74.12130,dam,wikidata,Q7802055,Tilari Dam,
+Barvi,Thane,Kokan,19.19272,73.33966,dam,wikidata,Q4865934,Barvi Dam,
+Bhatsa,Thane,Kokan,19.51308,73.41737,dam,wikidata,Q4901429,Bhatsa Dam,
+Lower Chondhe,Thane,Kokan,19.51302,73.62835,village,village,46927d3a-e79f-418d-817c-ef649530696a,Chonde Budruk,
+Modaksagar,Thane,Kokan,19.67067,73.29036,reservoir,overture,fbe8ef94-b5a9-3dda-b726-f2b43390b522,Modak Sagar Dam,
+Tansa,Thane,Kokan,19.55890,73.26240,dam,wikidata,Q7683755,Tansa Dam,
+Upper Ghatghar,Thane,Kokan,19.54305,73.66597,dam,overture,94a13297-ba6d-364a-baf4-f89019657dfb,Ghatghar Dam,

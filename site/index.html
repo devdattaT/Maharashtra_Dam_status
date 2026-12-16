@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maharashtra dam storage</title>
+  <meta name="description" content="Daily storage in Maharashtra's dams compared with last year: which dams are nearly empty and where storage has fallen furthest.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+</head>
+<body>
+  <div class="viz-root">
+    <div class="map-wrap">
+      <main id="map" aria-label="Map of major dams in Maharashtra"></main>
+      <div class="map-card" id="map-card">
+        <div class="seg" role="radiogroup" aria-label="Colour dams by" id="mode">
+          <button type="button" data-mode="change" aria-pressed="true">Compared with last year</button>
+          <button type="button" data-mode="level">Storage level</button>
+        </div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <header>
+        <h1>Maharashtra dam storage</h1>
+        <p class="sub">How full the state's reservoirs are, and how that compares with the same day last year.</p>
+      </header>
+
+      <section class="date-row">
+        <button id="play" type="button" aria-label="Play through dates">▶</button>
+        <input id="date" type="range" min="0" max="0" step="1" aria-label="Report date">
+        <output id="date-label" for="date"></output>
+      </section>
+
+      <section class="hero" aria-live="polite">
+        <div class="hero-num"><span id="state-pct">–</span><span class="unit">full statewide</span></div>
+        <div class="hero-delta" id="state-delta"></div>
+        <div class="hero-sub" id="state-sub"></div>
+      </section>
+
+      <section class="tiles" id="tiles" aria-live="polite"></section>
+
+      <section>
+        <div class="section-head">
+          <h2>By revenue region</h2>
+          <div class="seg small" role="radiogroup" aria-label="Project category" id="category">
+            <button type="button" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" data-cat="major">Major</button>
+            <button type="button" data-cat="medium">Medium</button>
+            <button type="button" data-cat="minor">Minor</button>
+          </div>
+        </div>
+        <div id="regions" class="regions"></div>
+        <div class="key"><span class="key-bar"></span> today <span class="key-tick"></span> same date last year</div>
+      </section>
+
+      <section id="dam-section">
+        <h2 id="dam-title">Select a dam</h2>
+        <div id="dam-meta" class="dam-meta"></div>
+        <div id="dam-chart" class="chart"></div>
+      </section>
+
+      <section>
+        <div class="seg tabs" role="tablist" id="list-tabs">
+          <button type="button" role="tab" data-list="low" aria-pressed="true">Below 10%</button>
+          <button type="button" role="tab" data-list="drop">Furthest below last year</button>
+        </div>
+        <p class="note" id="list-note"></p>
+        <ol id="watch" class="watch"></ol>
+        <button type="button" id="watch-more" class="link-btn" hidden></button>
+      </section>
+
+      <details id="table-wrap">
+        <summary>Table of all 138 major dams</summary>
+        <table id="dam-table">
+          <thead><tr>
+            <th data-k="dam">Dam</th><th data-k="district">District</th>
+            <th data-k="pct" class="num">% full</th><th data-k="ly" class="num">Last yr</th>
+            <th data-k="delta" class="num">Change</th><th data-k="design" class="num">Mcum</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">Change is in percentage points of designed live storage. Mcum is designed live storage. * not yet on the map.</p>
+        <p class="note" id="missing-note"></p>
+      </details>
+
+      <footer>
+        <p>Percentages are live storage as a share of each dam's designed live storage. Storage rises with the monsoon
+          (July–September) and falls until the next one, so the same date last year is the fairest comparison.</p>
+        <p>Data: Maharashtra Water Resources Department daily storage reports, collected by
+          <a href="https://github.com/devdattaT/Maharashtra_Dam_status" target="_blank" rel="noopener">devdattaT/Maharashtra_Dam_status</a>.
+          Individual dams are major projects only; medium and minor projects are reported as regional totals.
+          Locations: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>,
+          <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps</a> / OpenStreetMap contributors;
+          some are approximate. Download the <a href="data/dams_daily.csv">dam</a> and
+          <a href="data/regions_daily.csv">region</a> CSVs.</p>
+      </footer>
+    </aside>
+    <div id="tooltip" class="tooltip" role="status" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
