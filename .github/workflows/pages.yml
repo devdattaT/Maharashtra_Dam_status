@@ -8,7 +8,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", "data/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "data/**", "converted/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
